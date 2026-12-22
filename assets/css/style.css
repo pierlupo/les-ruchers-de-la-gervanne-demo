@@ -1,0 +1,489 @@
+/*
+Theme Name: Les Ruchers de la Gervanne
+Description: Thème personnalisé pour Les Ruchers de la Gervanne.
+Author: Pierre Kraimps
+Version: 0.1.0
+Requires at least: 7.2
+Requires PHP: 8.4
+Text Domain: les-ruchers-de-la-gervanne
+*/
+
+/* ==========================================================================
+   Base reset
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+body.admin-bar {
+    min-height: calc(
+        100vh - var(--wp-admin--admin-bar--height, 32px)
+    );
+}
+
+@media (max-width: 782px) {
+    body.admin-bar {
+        min-height: calc(
+            100vh - var(--wp-admin--admin-bar--height, 46px)
+        );
+    }
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+/* ==========================================================================
+   Accessibility
+   ========================================================================== */
+
+:focus-visible {
+    outline: 3px solid var(--wp--preset--color--olive);
+    outline-offset: 3px;
+}
+
+.skip-link {
+    position: absolute;
+    top: 0;
+    left: var(--wp--preset--spacing--s);
+    z-index: 1000;
+    padding: var(--wp--preset--spacing--xs) var(--wp--preset--spacing--s);
+    background-color: var(--wp--preset--color--olive);
+    color: var(--wp--preset--color--white);
+    font-weight: 700;
+    text-decoration: none;
+    transform: translateY(-200%);
+}
+
+.skip-link:focus {
+    top: var(--wp--preset--spacing--s);
+    transform: none;
+}
+
+.admin-bar .skip-link:focus {
+    top: calc(
+        var(--wp-admin--admin-bar--height, 46px)
+        + var(--wp--preset--spacing--s)
+    );
+}
+
+/* ==========================================================================
+   Layout
+   ========================================================================== */
+
+.site-header,
+.site-main,
+.footer-inner {
+    width: 100%;
+    max-width: var(--wp--style--global--wide-size);
+    margin-inline: auto;
+    padding-inline: var(--wp--preset--spacing--s);
+}
+
+.site-header {
+    padding-block: var(--wp--preset--spacing--m);
+}
+
+.site-main {
+    padding-block: var(--wp--preset--spacing--l);
+}
+
+/* ==========================================================================
+   Header and primary navigation
+   ========================================================================== */
+
+.site-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--wp--preset--spacing--s);
+}
+
+.site-branding {
+    min-width: 0;
+}
+
+.site-navigation {
+    grid-column: 1 / -1;
+}
+
+.site-title {
+    color: var(--wp--preset--color--olive);
+    font-size: var(--wp--preset--font-size--large);
+    font-weight: 700;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.custom-logo-link {
+    display: inline-block;
+}
+
+.custom-logo {
+    display: block;
+    max-width: 100%;
+    max-height: 80px;
+    width: auto;
+    height: auto;
+}
+
+.primary-menu {
+    display: flex;
+    flex-direction: column;
+    gap: var(--wp--preset--spacing--xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.primary-menu a {
+    display: inline-block;
+    padding-block: var(--wp--preset--spacing--xs);
+    color: var(--wp--preset--color--olive);
+    text-decoration: none;
+}
+
+.primary-menu a:hover,
+.primary-menu a[aria-current="page"] {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+}
+
+.primary-menu a[aria-current="page"] {
+    font-weight: 700;
+}
+
+/* ==========================================================================
+   Header responsive layout
+   ========================================================================== */
+
+@media (min-width: 768px) {
+    .site-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--wp--preset--spacing--m);
+    }
+
+    .primary-menu {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--wp--preset--spacing--m);
+    }
+}
+
+/* ==========================================================================
+   Mobile navigation toggle
+   ========================================================================== */
+
+.menu-toggle[hidden],
+.site-navigation[hidden] {
+    display: none;
+}
+
+.menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    justify-self: end;
+    min-width: 44px;
+    min-height: 44px;
+    padding: var(--wp--preset--spacing--xs);
+    border: 1px solid var(--wp--preset--color--olive);
+    border-radius: 4px;
+    background-color: transparent;
+    color: var(--wp--preset--color--olive);
+    cursor: pointer;
+}
+
+.menu-toggle:hover {
+    background-color: var(--wp--preset--color--olive);
+    color: var(--wp--preset--color--white);
+}
+
+/* ==========================================================================
+   Mobile navigation icon
+   ========================================================================== */
+
+.menu-toggle-icon {
+    position: relative;
+    display: block;
+    width: 24px;
+    height: 24px;
+}
+
+.menu-toggle-icon span {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    border-radius: 1px;
+    background-color: currentColor;
+    transition: transform 200ms ease, opacity 200ms ease;
+}
+
+.menu-toggle-icon span:nth-child(1) {
+    top: 5px;
+}
+
+.menu-toggle-icon span:nth-child(2) {
+    top: 11px;
+}
+
+.menu-toggle-icon span:nth-child(3) {
+    top: 17px;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle-icon span:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle-icon span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle-icon span:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .menu-toggle-icon span {
+        transition: none;
+    }
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.site-footer {
+    margin-block-start: auto;
+    background-color: var(--wp--preset--color--olive);
+    color: var(--wp--preset--color--cream);
+}
+
+.footer-inner {
+    padding-block: var(--wp--preset--spacing--l);
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--wp--preset--spacing--l);
+}
+
+.footer-site-title {
+    font-size: var(--wp--preset--font-size--large);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.footer-description {
+    margin-block: var(--wp--preset--spacing--s) 0;
+}
+
+.footer-heading {
+    margin-block: 0 var(--wp--preset--spacing--s);
+    color: inherit;
+    font-size: var(--wp--preset--font-size--medium);
+}
+
+.footer-menu,
+.footer-legal-menu {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.footer-menu {
+    display: flex;
+    flex-direction: column;
+    gap: var(--wp--preset--spacing--xs);
+}
+
+.site-footer a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.site-footer a:hover,
+.site-footer a[aria-current="page"] {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+}
+
+.site-footer a[aria-current="page"] {
+    font-weight: 700;
+}
+
+.footer-menu a,
+.footer-legal-menu a {
+    display: inline-block;
+    padding-block: var(--wp--preset--spacing--xs);
+}
+
+.footer-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: var(--wp--preset--spacing--s);
+    margin-block-start: var(--wp--preset--spacing--l);
+    padding-block-start: var(--wp--preset--spacing--m);
+    border-block-start: 1px solid currentColor;
+    font-size: var(--wp--preset--font-size--small);
+}
+
+.footer-copyright {
+    margin: 0;
+}
+
+.footer-legal-menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--wp--preset--spacing--s);
+}
+
+.site-footer :focus-visible {
+    outline-color: var(--wp--preset--color--cream);
+}
+
+/* ==========================================================================
+   Footer responsive layout
+   ========================================================================== */
+
+@media (min-width: 768px) {
+    .footer-content {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    }
+
+    .footer-bottom {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+    }
+}
+
+/* ==========================================================================
+   Homepage hero
+   ========================================================================== */
+
+.lrg-hero h1,
+.lrg-hero-tagline {
+    text-wrap: balance;
+}
+
+.lrg-hero-tagline {
+    font-weight: 600;
+}
+
+@media (min-width: 782px) {
+    .lrg-hero > .wp-block-columns {
+        flex-direction: row-reverse;
+    }
+}
+
+/* ==========================================================================
+   Homepage terroir
+   ========================================================================== */
+
+.lrg-terroir {
+    padding-block: var(--wp--preset--spacing--l);
+}
+
+@media (min-width: 782px) {
+    .lrg-terroir {
+        padding-block: var(--wp--preset--spacing--xxl);
+    }
+}
+
+/* ==========================================================================
+   Call to action
+   ========================================================================== */
+
+@media (hover: hover) {
+    .wp-block-button.lrg-cta .wp-block-button__link:hover {
+        filter: brightness(1.12);
+    }
+}
+
+.wp-block-button.lrg-cta .wp-block-button__link:active {
+    filter: brightness(0.96);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .wp-block-button.lrg-cta .wp-block-button__link {
+        transition: filter 200ms ease;
+    }
+}
+
+/* ==========================================================================
+   Large screen layout
+   ========================================================================== */
+
+@media (min-width: 1600px) {
+
+    .site-header {
+        max-width: clamp(1440px, 90vw, 2240px);
+    }
+
+    .home .site-main,
+    .footer-inner {
+        max-width: clamp(1440px, 84vw, 2080px);
+    }
+
+    .home .site-main {
+        --wp--preset--font-size--display:
+            clamp(4.5rem, 3.85vw, 6rem);
+
+        --wp--preset--font-size--section-title:
+            clamp(3rem, 2.4vw, 3.75rem);
+
+        --wp--preset--font-size--lead:
+            clamp(1.5rem, 1.2vw, 1.875rem);
+
+        --wp--preset--font-size--body-large:
+            clamp(1.125rem, 0.9vw, 1.375rem);
+    }
+
+    .site-title {
+        font-size: clamp(1.75rem, 1.45vw, 2.25rem);
+    }
+
+    .primary-menu a {
+        font-size: clamp(1rem, 0.8vw, 1.25rem);
+    }
+
+    .lrg-hero .wp-block-button__link {
+        font-size: clamp(1rem, 0.8vw, 1.25rem);
+    }
+
+    .home .lrg-terroir > .wp-block-columns {
+        max-width: none;
+    }
+
+    .home .lrg-hero .wp-block-image img,
+    .home .lrg-terroir .wp-block-image img {
+        width: 100%;
+        height: auto;
+    }
+}
