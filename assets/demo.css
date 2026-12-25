@@ -1,0 +1,12 @@
+/* Static preview: no WooCommerce JavaScript or transactional controls. */
+.woocommerce-product-gallery { opacity: 1 !important; }
+.woocommerce .woocommerce-tabs .panel { display: block !important; }
+.woocommerce .woocommerce-tabs .panel + .panel { margin-top: 2rem; }
+.lrg-demo-notice {
+    margin: 0;
+    padding: .8rem 1rem;
+    background: var(--wp--preset--color--linen, #f5e3bc);
+    color: #2e4330;
+    text-align: center;
+    font-size: .9rem;
+}
