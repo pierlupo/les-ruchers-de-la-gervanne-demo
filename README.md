@@ -1,84 +1,82 @@
-# Les Ruchers de la Gervanne
+# Les Ruchers de la Gervanne — Prototype V3
 
-Prototype statique du futur site internet des Ruchers de la Gervanne.
+Démonstration statique du prototype WordPress et WooCommerce
+des Ruchers de la Gervanne.
 
-## Objectif
+## Démonstration publique
 
-Présenter le futur site vitrine et le catalogue des produits
-afin de recueillir les retours sur le projet.
+https://pierlupo.github.io/les-ruchers-de-la-gervanne-demo/
 
-## Prototype V2
+## Référence
 
-- Page d'accueil responsive.
-- Présentation du terroir de la Gervanne.
-- Sélection des miels sur la page d'accueil.
-- Catalogue des produits.
-- Fiches des miels de lavande, de thym et d'été.
-- Navigation responsive.
+- Version : V3
+- Date de livraison : 27 décembre 2026
+- Tag du prototype initial : `prototype-v3`
+- Commit source final : `b7909305ae307b734387b5d6a8f882c5da592a80`
 
-## Périmètre de la démonstration
+## Périmètre fonctionnel
 
-Ce prototype est un export statique du projet WordPress
-et WooCommerce personnalisé.
+- Accueil
+- Notre exploitation
+- Notre savoir-faire
+- Où trouver nos miels ?
+- Contact
+- Boutique
+- Trois fiches produits
+- Panier vide
+- Page informative Mon compte
+- Navigation responsive et accessible
 
-Le catalogue est consultable mais les fonctionnalités
-commerciales ne sont pas actives :
+Cette démonstration comprend onze pages HTML autonomes.
 
-- Création de compte client.
-- Gestion du panier.
-- Passage de commande.
-- Paiement en ligne.
-- Publication d'avis clients.
+La commande, le paiement, l'authentification,
+la création de compte et le tri dynamique WooCommerce
+ne sont pas disponibles.
 
-Aucune base de données WordPress n'est embarquée.
+Aucun serveur WordPress, PHP ou base de données
+n'est nécessaire pour consulter cette démonstration.
 
-## Origine des ressources et licences
+## Historique
+
+La V3 remplace désormais la V2 à la racine de GitHub Pages.
+
+La V2 reste archivée dans Git sous le tag `demo-v2`.
+
+Les anciennes adresses sous `/v3/` redirigent vers
+les nouvelles pages publiques.
+
+## Licences
 
 ### WordPress
 
 - Version : 7.2
-- Licence : GPL v2 ou ultérieure.
+- Licence : GPL v2 ou ultérieure
 - Fichier : LICENSE-WORDPRESS.txt
 - Sources : https://wordpress.org/download/releases/
 
 ### WooCommerce
 
 - Version : 11.4.1
-- Licence : GPL v3 ou ultérieure.
+- Licence : GPL v3 ou ultérieure
 - Fichier : LICENSE-WOOCOMMERCE.txt
 - Sources : https://github.com/woocommerce/woocommerce/tree/11.4.1
-- Révision : 1a45846da638c3de37a684554d5331a704df73e1
 
-Les sources SCSS des styles distribues se trouvent dans
-plugins/woocommerce/client/legacy/css/ du depot WooCommerce.
+Les feuilles de style WooCommerce sont adaptées
+au périmètre du catalogue statique.
 
-Les styles WooCommerce sont adaptés au périmètre statique
-de la démonstration : les déclarations de police d'icônes
-et les références aux icônes de paiement et de chargement
-inutilisées sont retirées.
+### Polices
 
-### Typographies
+Cormorant Garamond et Source Sans 3 sont distribuées
+avec leurs licences respectives.
 
-- Cormorant Garamond : SIL Open Font License 1.1.
-- Source Sans 3 : SIL Open Font License 1.1.
+### Médias
 
-Les licences originales sont conservées dans :
+Les photographies, logos et autres visuels conservent
+leurs droits et conditions d'utilisation propres.
 
-assets/wp-content/themes/les-ruchers-de-la-gervanne/assets/fonts/
+Les liens cartographiques renvoient vers OpenStreetMap.
 
-### Code spécifique au prototype
+## Avertissement
 
-Les styles et scripts originaux du prototype sont distribués
-sous licence GPL v3 ou ultérieure.
-
-### Photographies et identité visuelle
-
-Les photographies et le logo ont été fournis par
-Les Ruchers de la Gervanne et sont publiés avec autorisation.
-
-Ces éléments ne sont pas placés sous licence GPL.
-Leur publication ne constitue pas une autorisation de réutilisation.
-
-## Démonstration
-
-https://pierlupo.github.io/les-ruchers-de-la-gervanne-demo/
+Ce prototype est destiné à la présentation du projet.
+Il ne constitue pas une boutique en ligne opérationnelle.
